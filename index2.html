@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Ghibli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="shadow"> 
+    <h1>Películas Studio Ghibli</h1>
+    <div class="container-logo">  
+      <img src="assets/72beabe9-002a-4570-a4f8-6c7170ae23d8.jpeg" alt="">
+    </div>
+  </div>
+
+  <section id="peliculas" class="peliculas-container"></section>
+
+  <footer class="final">
+    <p>✨ Inspirado por la magia de Studio Ghibli ✨</p>
+  </footer>
+
+  <script>
+    async function obtenerPeliculasGhibli() {
+      const url = "https://api.allorigins.win/raw?url=https://ghibliapi.vercel.app/films";
+
+      const response = await fetch(url);
+      const peliculas = await response.json();
+
+      const contenedor = document.getElementById("peliculas");
+
+      peliculas.forEach(pelicula => {
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("movie-card");
+
+        const imagen = document.createElement("img");
+        imagen.src = pelicula.image;
+        imagen.alt = pelicula.title;
+
+        const info = document.createElement("div");
+        info.classList.add("movie-info");
+
+        const titulo = document.createElement("div");
+        titulo.classList.add("movie-title");
+        titulo.textContent = pelicula.title;
+
+        const genero = document.createElement("div");
+        genero.classList.add("movie-genre");
+        genero.textContent = "Director: " + pelicula.director;
+
+        info.appendChild(titulo);
+        info.appendChild(genero);
+        tarjeta.appendChild(imagen);
+        tarjeta.appendChild(info);
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
+    obtenerPeliculasGhibli();
+  </script>
+</body>
+</html>
